@@ -2,17 +2,9 @@
 
 Checked 2026-12-30. Start with `TAL-PY-002` and one worker. The fixture probe below reproduced the bug and exposed a gap in the upstream regression. Task admission and Talvyr acceptance are pending.
 
-The job path starts in [scripted job bring-up](06-DELIVERY-OPERATIONS.md#scripted-job-bring-up). Recovery and replay close E0 in [lease recovery and offline regrading](06-DELIVERY-OPERATIONS.md#lease-recovery-and-offline-regrading). The full controls gate comes before untrusted execution in [grader isolation and failure handling](06-DELIVERY-OPERATIONS.md#grader-isolation-and-failure-handling).
+Start with the [job bring-up plan](06-DELIVERY-OPERATIONS.md#scripted-job-bring-up) and the [Java/Python contract](02-ARCHITECTURE.md#first-slice-contract). Use registered builder-supplied fixtures until task admission and isolation checks pass.
 
-| Priority | Build step | Evidence required to continue |
-| --- | --- | --- |
-| 1 | Freeze one fixture and its behavioral checks. | The base fails on empty input. The source-only reference and a separately authored valid patch pass. A list-only fix fails the empty-iterator case. A nonempty input containing `None` retains its documented behavior. |
-| 2 | Submit these known inputs through one Java job API, PostgreSQL, one Python runner and the evidence export. Keep a single execution backend. | Every planned job has a recorded outcome, including one controlled grader error with no valid grade. Pin the task, image and grader, save the submission, and regrade it without a model call. Verify the trusted execution boundary before admitting untrusted submissions. |
-| 3 | Kill the worker after it claims a scripted job and before result publication. Restart and exercise the stale-generation check at the result writer. | One job, two attempt records, one authoritative verdict. The old attempt remains visible and its result is rejected. A reviewer outside the team repeats the clean workflow and regrades the saved submission with the authorized pinned grader. |
-
-Role A can start the Java API and PostgreSQL claim transaction while Role B builds the fixture and bounded runner response. Agree the [first handoff contract](02-ARCHITECTURE.md#first-slice-contract) before wiring the paths together. Use registered builder-supplied fixtures in a local development profile to test the plumbing before formal admission. Release acceptance requires an admitted fixture and the prescribed grading boundary.
-
-Choose the backend at step 2. The previous Harbor pin resolves to the published [v0.32.0 release](https://github.com/harbor-framework/harbor/releases/tag/v0.32.0) from 2026-12-28. Its separate verifier is an environment boundary between phases. Inspect and test the trust boundary between submitted code and assertions within grading before adopting it. Require observable per-attempt outcomes and cleanup with Harbor retries disabled. If the adapter cannot satisfy the slice, record the failing check and use a narrow Docker runner with the same evidence contract. [Pinned verifier source](https://github.com/harbor-framework/harbor/blob/f507d64c702b793ce48b08ce11ab7c95d37b5fc3/src/harbor/verifier/verifier.py) · [Separate verifier contract](https://docs.harborframework.com/tasks/separate-verifier) · [Error classification](https://docs.harborframework.com/jobs/error-classification)
+Qualify [Harbor v0.32.0](https://github.com/harbor-framework/harbor/releases/tag/v0.32.0) during job bring-up. With Harbor retries disabled, check that Talvyr receives each attempt outcome and can account for cleanup. Check that the submitted-code worker cannot write trusted results or read private assertions, even in a separate verifier environment. If Harbor fails a required check, record the result and try a narrow Docker runner against the same contract. [Pinned verifier source](https://github.com/harbor-framework/harbor/blob/f507d64c702b793ce48b08ce11ab7c95d37b5fc3/src/harbor/verifier/verifier.py), [verifier contract](https://docs.harborframework.com/tasks/separate-verifier), [error classification](https://docs.harborframework.com/jobs/error-classification).
 
 Defer a second task, a second backend, a resource comparison and paid model calls until the scripted slice is reproducible. The [release matrix](04-ACCEPTANCE-MATRIX.md) still governs release.
 
@@ -27,7 +19,7 @@ Defer a second task, a second backend, a resource comparison and paid model call
 | Injected non-retryable grader error | `GRADER_ERROR`, visible in the report without a valid grade | 1 |
 | Reference fix interrupted after claim | `ACCEPTED` after recovery. First attempt abandoned, stale publication refused. | 2 |
 
-Expected ledger for this QA run: six jobs, seven attempts, five valid grades, three accepts and zero provider calls. With one unscorable job, plan coverage shows all six jobs and the run is `INCOMPLETE` for any capability comparison. The scripted acceptance check passes when these outcomes match the expectations. Regrade the saved successful submission with the pinned grader and compare the verdict without creating another agent attempt.
+Expect six jobs, seven attempts, five valid grades, three accepts and zero provider calls. The intentional grader error makes the run `INCOMPLETE` for capability comparisons. Regrade the saved reference submission with the pinned grader and check that the verdict matches and the attempt count stays at seven.
 
 ## What the source evidence changes
 

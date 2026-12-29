@@ -44,7 +44,7 @@ For the initial function/iterator tasks, exercise submitted modules inside a low
 
 Tests must demonstrate that import-time side effects or changes to the worker's pytest/reporting environment cannot change the trusted verdict. The trusted grader treats worker output, claimed exit status and elapsed times as observations to validate, not as an authoritative reward.
 
-The fixture probe ran upstream tests in the same process as known source. Use it to qualify behavior while building the separated grader. Before running untrusted submissions, verify that the backend keeps private assertions, credentials and result writes outside the submitted-code worker. Verify this boundary within the grading phase even if Harbor runs that phase in a separate environment.
+The fixture probe ran upstream tests in the same process as known source. Before running untrusted submissions, check that private assertions, credentials and result writes stay outside the submitted-code worker. Run that check inside the verifier environment if Harbor supplies one.
 
 ## Task admission
 

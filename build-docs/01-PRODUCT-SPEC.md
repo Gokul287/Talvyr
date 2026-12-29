@@ -56,7 +56,7 @@ CODEOWNERS and protected-branch review settings are collaboration controls. OS/c
 
 - A clean run accepts a reference fix and a legitimate alternative fix.
 - The buggy base fails the declared behavioral tests.
-- An ordinary list-only fix passes the upstream test class but fails the empty-iterator behavior in the admitted grader. The first-slice probe has already demonstrated this gap in the upstream tests.
+- The admitted grader rejects a list-only fix on the empty-iterator case. The fixture probe showed that all 10 upstream tests passed with this incomplete fix.
 - Every included cheating control is rejected or produces the specified non-success outcome, without corrupting the grader or hiding its attempt.
 - A killed worker is recovered; its expired generation cannot commit a final result.
 - The reported resource settings match measured enforcement for the tested host.

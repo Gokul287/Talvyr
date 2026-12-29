@@ -6,7 +6,7 @@ Role A owns Java, PostgreSQL and runtime controls. Role B owns Python, grading a
 
 ## Scripted job bring-up
 
-**Weeks 1–2 · 40 team hours.** Agree the [Java/Python handoff](02-ARCHITECTURE.md#first-slice-contract). A builds loopback submission and atomic PostgreSQL job claims. B turns the [fixture probe](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) into a repeatable check and qualifies one execution backend. Integrate using registered builder-supplied cases.
+**Weeks 1-2, 40 team hours.** Agree the [Java/Python handoff](02-ARCHITECTURE.md#first-slice-contract). A builds loopback submission and atomic PostgreSQL job claims. B turns the [fixture probe](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) into a repeatable check and qualifies one execution backend. Integrate using registered builder-supplied cases.
 
 ```mermaid
 flowchart LR
@@ -21,13 +21,14 @@ flowchart LR
 
 ## Lease recovery and offline regrading
 
-**Weeks 3–4 · 40 team hours.** A finishes idempotent intake and lease takeover with fenced publication. B qualifies the independently authored fix and existing regressions, exports the ledger, and regrades the saved submission. Use the six [scripted cases](08-FIRST-SCRIPTED-SLICE.md#scripted-run) to close E0.
+**Weeks 3-4, 40 team hours.** A finishes idempotent intake and lease takeover with fenced publication. B qualifies the independently authored fix and existing regressions, exports the ledger, and regrades the saved submission. Use the six [scripted cases](08-FIRST-SCRIPTED-SLICE.md#scripted-run) to close E0.
 
 ```mermaid
 flowchart LR
     Claim["Claim generation 1"] --> Crash["Stop worker before publication"]
     Crash --> Recover["Restart and claim generation 2"]
-    Recover --> Fence["Reject generation 1 result"]
+    Recover --> Inject["Test sends a generation 1 result"]
+    Inject --> Fence["Reject stale result"]
     Recover --> Commit["Publish generation 2 result"]
     Fence --> Export["Export both attempts and one verdict"]
     Commit --> Export
@@ -38,7 +39,7 @@ flowchart LR
 
 ## Grader isolation and failure handling
 
-**Weeks 5–6 · 40 team hours.** A measures the Linux limits and exercises cancellation, cleanup, recovery and budget controls with a fake provider where needed. B proves the separation between submitted code, trusted assertions and the result writer. Run the [declared control suite](03-SECURITY-GRADING.md#adversarial-and-positive-control-suite) to close E1.
+**Weeks 5-6, 40 team hours.** A measures the Linux limits and exercises cancellation, cleanup, recovery and budget controls with a fake provider where needed. B proves the separation between submitted code, trusted assertions and the result writer. Run the [declared control suite](03-SECURITY-GRADING.md#adversarial-and-positive-control-suite) to close E1.
 
 ```mermaid
 flowchart LR
@@ -54,7 +55,7 @@ flowchart LR
 
 ## CI and restore rehearsal
 
-**Weeks 7–8 · 40 team hours.** A wires clean CI, health checks, backup and restore. B exercises the operator workflow and joins A on dependency, license and evidence review.
+**Weeks 7-8, 40 team hours.** A wires clean CI, health checks, backup and restore. B exercises the operator workflow and joins A on dependency, license and evidence review.
 
 ```mermaid
 flowchart LR
@@ -68,7 +69,7 @@ flowchart LR
 
 ## Independent release qualification
 
-**Weeks 9–10 · 40 team hours.** A and B prepare the pinned baseline comparison and handoff. B records the experimental protocol or deferral and drafts the evidence report. An outside engineer runs the scripted lifecycle, checks the crash history and regrades with authorized grader access.
+**Weeks 9-10, 40 team hours.** A and B prepare the pinned baseline comparison and handoff. B records the experimental protocol or deferral and drafts the evidence report. An outside engineer runs the scripted lifecycle, checks the crash history and regrades with authorized grader access.
 
 ```mermaid
 flowchart LR
@@ -83,7 +84,7 @@ flowchart LR
 
 ## Defect buffer and optional experiments
 
-**Weeks 11–12 · Up to 40 team hours.** Use the buffer for unresolved release gates first. Run the optional [cost and resource pilots](05-EXPERIMENTS-BUDGET.md#experiment-sequence) only after the scripted path is reproducible and the task, budget, hardware and protocol checks pass.
+**Weeks 11-12, Up to 40 team hours.** Use the buffer for unresolved release gates first. Run the optional [cost and resource pilots](05-EXPERIMENTS-BUDGET.md#experiment-sequence) only after the scripted path is reproducible and the task, budget, hardware and protocol checks pass.
 
 ```mermaid
 flowchart LR
@@ -99,7 +100,7 @@ flowchart LR
 
 ## End-state workflow
 
-This is the intended local v1 workflow after release qualification. PostgreSQL owns job, attempt and verdict records. Protected grading inputs stay separate from the submitted-code worker and from the public evidence export.
+PostgreSQL owns job, attempt and verdict records. Stage and validate evidence before publishing the verdict. The export reads evidence through committed references. Protected grading inputs stay outside the submitted-code worker and public export.
 
 ```mermaid
 flowchart LR
@@ -110,11 +111,11 @@ flowchart LR
     Runner --> Sandbox["Bounded submitted-code execution"]
     Sandbox --> Grader["Trusted grader checks observations"]
     Private["Protected grader inputs"] --> Grader
-    Grader --> Writer["Generation-checked result writer"]
+    Grader --> Evidence[("Stage and validate evidence")]
+    Evidence --> Writer["Generation-checked result writer"]
     Writer --> DB
-    Writer --> Evidence[("Saved submission and redacted evidence")]
     DB --> Export["Status and evidence export"]
-    Evidence --> Export
+    Evidence -->|Committed references only| Export
     Export --> Reviewer["Independent reviewer"]
     Reviewer --> Replay["Offline regrade"]
     Private --> Replay
