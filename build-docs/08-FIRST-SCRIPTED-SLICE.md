@@ -2,6 +2,8 @@
 
 Checked 2026-12-30. Start with `TAL-PY-002` and one worker. The fixture probe below reproduced the bug and exposed a gap in the upstream regression. Task admission and Talvyr acceptance are pending.
 
+The job path starts in [scripted job bring-up](06-DELIVERY-OPERATIONS.md#scripted-job-bring-up). Recovery and replay close E0 in [lease recovery and offline regrading](06-DELIVERY-OPERATIONS.md#lease-recovery-and-offline-regrading). The full controls gate comes before untrusted execution in [grader isolation and failure handling](06-DELIVERY-OPERATIONS.md#grader-isolation-and-failure-handling).
+
 | Priority | Build step | Evidence required to continue |
 | --- | --- | --- |
 | 1 | Freeze one fixture and its behavioral checks. | The base fails on empty input. The source-only reference and a separately authored valid patch pass. A list-only fix fails the empty-iterator case. A nonempty input containing `None` retains its documented behavior. |

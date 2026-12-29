@@ -4,7 +4,20 @@ Updated: 2026-12-30. Status: implementation plan with a focused fixture probe. A
 
 Outcome: an outside engineer can reproduce a correct patch passing, a declared cheating patch failing, and recovery from a worker crash, with inspectable evidence.
 
-## Read in this order
+## Implementation order
+
+| Work | Target | Evidence to continue |
+| --- | --- | --- |
+| [Scripted job bring-up](06-DELIVERY-OPERATIONS.md#scripted-job-bring-up) | Weeks 1–2 | Base, reference and incomplete-fix outcomes persist through the real job path. |
+| [Lease recovery and offline regrading](06-DELIVERY-OPERATIONS.md#lease-recovery-and-offline-regrading) | Weeks 3–4 | One verdict survives takeover, both attempts remain visible and the saved submission regrades. |
+| [Grader isolation and failure handling](06-DELIVERY-OPERATIONS.md#grader-isolation-and-failure-handling) | Weeks 5–6 | Measured limits, permission denials, cleanup and the declared controls pass. |
+| [CI and restore rehearsal](06-DELIVERY-OPERATIONS.md#ci-and-restore-rehearsal) | Weeks 7–8 | Clean CI and an exercised restore reproduce the expected records. |
+| [Independent release qualification](06-DELIVERY-OPERATIONS.md#independent-release-qualification) | Weeks 9–10 | An outside engineer runs the workflow and records the result. |
+| [Defect buffer and optional experiments](06-DELIVERY-OPERATIONS.md#defect-buffer-and-optional-experiments) | Weeks 11–12 | Resolve remaining defects or record an admitted pilot or deferral. |
+
+See the [end-state workflow](06-DELIVERY-OPERATIONS.md#end-state-workflow) for how execution, recovery and reviewer evidence fit together.
+
+## Reference documents
 
 | Document | Decision it supports |
 | --- | --- |
@@ -14,7 +27,7 @@ Outcome: an outside engineer can reproduce a correct patch passing, a declared c
 | [Security and grading](03-SECURITY-GRADING.md) | Threat boundary, correct grading and adversarial controls |
 | [Acceptance matrix](04-ACCEPTANCE-MATRIX.md) | Every P0/P1/P2 requirement, its owner and pass/fail evidence |
 | [Experiments and budget](05-EXPERIMENTS-BUDGET.md) | Task selection, experimental claims, API and infrastructure limits |
-| [Delivery and operations](06-DELIVERY-OPERATIONS.md) | Work sequence, deployment, CI, backup, cleanup and release gates |
+| [Implementation and operations](06-DELIVERY-OPERATIONS.md) | Implementation order, exit evidence, diagrams and operating procedures |
 | [Sources and decisions](07-SOURCES-DECISIONS.md) | Primary evidence, working defaults and unresolved execution gates |
 | [Requirements register](requirements.json) | Machine-readable priorities and evidence status |
 | [Pilot task candidates](pilot-tasks.json) | Exact upstream base/fix revisions and admission checks |
@@ -61,6 +74,6 @@ No code, infrastructure provisioning, external publication or paid model call is
 
 ## Documentation verification
 
-Checked 2026-12-30. Both JSON registers parse. All 21 requirement rows match the matrix, all 32 local Markdown links resolve, and task revision pins and acceptance statuses are preserved. The six scripted cases account for seven attempts, five valid grades and three accepts.
+Both JSON registers and the 21 requirement rows define the acceptance baseline. The six scripted cases account for seven attempts, five valid grades and three accepts. See the [PR verification record](https://github.com/Gokul287/Talvyr/pull/1) for documentation checks.
 
 The earlier baseline received an independent documentation review. Product execution, runtime isolation and recovery remain unverified.
