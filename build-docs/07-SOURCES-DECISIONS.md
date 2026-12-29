@@ -1,6 +1,6 @@
 # Sources and decisions
 
-Checked: 2026-12-29. Source inspection supports this plan; it does not establish runtime behavior. Product acceptance results remain `NOT_RUN`.
+Checked: 2026-12-30. The fixture probe establishes the named Python behavior. Product acceptance results remain `NOT_RUN`.
 
 ## Decision register
 
@@ -8,10 +8,11 @@ Checked: 2026-12-29. Source inspection supports this plan; it does not establish
 | --- | --- | --- |
 | Two builders, 200-240 team hours, Java/Python, no GPU dependency | Confirmed constraint | A+B use the delivery gates to control scope |
 | Verdict integrity and recovery are primary; resource sensitivity is secondary | Working default | A+B confirm scope before freezing implementation contracts |
+| One Java worker claims jobs directly from PostgreSQL | First implementation default | A makes claims and attempt creation atomic. A+B check crash recovery and stale publication before adding a delivery mechanism. |
 | Reuse Harbor task format; evaluate its backend before building equivalents | Proposed component choice | A+B pin a revision and pass P0-02; inspect actual verifier boundaries |
 | Start with TAL-PY-002 from the more-itertools shortlist | Focused base/fix/incomplete-fix probe recorded | B adds the iterator case and completes admission. [Probe evidence](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) |
 | Model/provider and exact dependency versions | Not selected | B records current price, model revision and request limits before any paid call; A+B lock dependencies before CI acceptance |
-| Local/private workspace first | Working default | A binds the API to loopback by default; remote access requires authenticated transport and verified caller identity. Owner fields are not authentication |
+| Loopback runtime and private grading evidence | Working default | The planning PR is public. A binds the runtime to loopback. A+B keep private grading assets, credentials and unredacted evidence out of Git. |
 | $25 first API experiment; $25/month infrastructure | Confirmed caps | A+B configure reservations and usage accounting; no purchase or provisioning performed |
 | Docker Linux engine responds | Observed machine state | A proves actual isolation and resource enforcement under P0-01 |
 | ASVS is a scoped application checklist | Proposed assurance method | A+B map applicable controls and record exclusions; no certification claim |

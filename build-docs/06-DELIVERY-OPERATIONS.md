@@ -6,14 +6,16 @@ Plan for 200 team hours over ten weeks. Use the optional final two weeks as a 40
 
 | Weeks | Team hours | Deliverable | Exit gate |
 | --- | --- | --- | --- |
-| 1-2 | 40 | Runtime preflight, admitted first task, versioned schemas, one scripted job through Java/Python | Base fails, reference fix passes, result and provenance persist |
-| 3-4 | 40 | Transactional job intake/outbox, lease generations, attempts, cancellation | Duplicate-submit and stale-worker/crash checks pass against PostgreSQL |
-| 5-6 | 40 | Grader worker boundary, permissions, egress and control suite | Positive and negative cases pass their declared expectations; failures cannot alter the plan |
-| 7-8 | 40 | Evidence export/regrading, CI, health, restore/cleanup and dependency checks | Clean scripted acceptance and restore exercise pass |
+| 1-2 | 40 | Freeze the TAL-PY-002 checks and build a loopback API, PostgreSQL claim and one scripted Python execution path | Base, reference and incomplete-fix verdicts persist with provenance. Record unfinished admission checks. |
+| 3-4 | 40 | Finish fixture admission, implement fencing and recovery, and complete E0 export/regrading | Reproduce the scripted counts and one-worker crash history against PostgreSQL. |
+| 5-6 | 40 | Complete E1 boundaries, cancellation, resource limits and trust controls | Declared controls pass. Admit untrusted execution only after isolation checks pass. |
+| 7-8 | 40 | CI, health, restore/cleanup and dependency checks | Clean scripted acceptance and restore exercise pass |
 | 9-10 | 40 | Independent handoff, fixes, fair baseline report, final runbook; cost pilot only if gates/time permit | Required P0/P1 and P2 release artifacts have evidence; unrun research is labelled |
 | 11-12, if available | 40 | Resolve remaining defects and execute the frozen resource pilot if admitted | Update evidence; do not add unrelated product scope |
 
 Role A leads Java/state/runtime work; Role B leads Python/task/grader/evidence work. Both review contracts and run a check capable of disproving the other's change. If the first two-week slice cannot pass, revise the task/adapter or schedule before expanding the suite.
+
+For the first handoff, A provides a registered job claim and records its attempt identity. B provides the fixture version, expected outcomes and runner response for that identity. Use the [shared fields](02-ARCHITECTURE.md#first-slice-contract) to integrate against real PostgreSQL and one bounded Linux environment.
 
 ## Planned command interface
 

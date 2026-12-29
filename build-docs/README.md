@@ -1,6 +1,6 @@
 # Talvyr build documents
 
-Updated: 2026-12-30. Status: planning baseline with a focused fixture probe. Application implementation and product acceptance tests have not started.
+Updated: 2026-12-30. Status: implementation plan with a focused fixture probe. Application implementation and product acceptance tests have not started.
 
 Outcome: an outside engineer can reproduce a correct patch passing, a declared cheating patch failing, and recovery from a worker crash, with inspectable evidence.
 
@@ -8,6 +8,7 @@ Outcome: an outside engineer can reproduce a correct patch passing, a declared c
 
 | Document | Decision it supports |
 | --- | --- |
+| [First scripted slice](08-FIRST-SCRIPTED-SLICE.md) | First implementation work, exact checkpoints and recorded fixture evidence |
 | [Product specification](01-PRODUCT-SPEC.md) | What we are building, for whom, and what completion means |
 | [Architecture and contracts](02-ARCHITECTURE.md) | Interfaces, identities, persisted state, retries and scoring |
 | [Security and grading](03-SECURITY-GRADING.md) | Threat boundary, correct grading and adversarial controls |
@@ -15,7 +16,6 @@ Outcome: an outside engineer can reproduce a correct patch passing, a declared c
 | [Experiments and budget](05-EXPERIMENTS-BUDGET.md) | Task selection, experimental claims, API and infrastructure limits |
 | [Delivery and operations](06-DELIVERY-OPERATIONS.md) | Work sequence, deployment, CI, backup, cleanup and release gates |
 | [Sources and decisions](07-SOURCES-DECISIONS.md) | Primary evidence, working defaults and unresolved execution gates |
-| [First scripted slice](08-FIRST-SCRIPTED-SLICE.md) | What to build first, the fixture probe and the reviewer evidence |
 | [Requirements register](requirements.json) | Machine-readable priorities and evidence status |
 | [Pilot task candidates](pilot-tasks.json) | Exact upstream base/fix revisions and admission checks |
 
@@ -45,7 +45,7 @@ All priority areas are specified here. This does not mean they are implemented o
 
 ## Working design
 
-Use verdict integrity and crash recovery as the primary v1 scope, with resource sensitivity as a secondary pilot. Keep a Java control plane and Python evaluation/agent adapter. Reuse the Harbor task format and evaluate its execution components before writing equivalents. This is a documented working default derived from the review, not a claim that the user separately approved each implementation detail.
+Use verdict integrity and crash recovery as the primary v1 scope, with resource sensitivity as a secondary pilot. Java owns the job and attempt ledger in PostgreSQL. Python runs the fixture and returns grading evidence. One worker claims jobs from PostgreSQL. Use the Harbor-compatible task format and qualify one execution backend before integrating it.
 
 ## Current machine observation
 
@@ -53,14 +53,14 @@ Docker Desktop is installed and its engine responded during the latest read-only
 
 The first fixture probe ran in bounded containers. Product-level CPU/RAM/PID/network enforcement is untested. The engine's reported CPU count is not a guarantee of exclusive CPU access. A 4 GiB sandbox profile needs a larger engine/host allocation, plus room for the control plane, database and runtime overhead.
 
-## First implementation gate
+## Start implementation
 
-Finish admitting `TAL-PY-002`, the candidate with a [recorded base, reference and incomplete-fix probe](08-FIRST-SCRIPTED-SLICE.md). Then carry its outcomes through the Java job API and persistent evidence path, and demonstrate one worker recovery. Use the evidence from this slice to decide when to expand.
+Role B starts by turning the [TAL-PY-002 probe](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) into a repeatable regression fixture. Role A starts the loopback Java API, PostgreSQL job and attempt tables, and a worker claim. The roles can work in parallel once the [first handoff contract](02-ARCHITECTURE.md#first-slice-contract) is agreed. The first integration target is a recorded base failure and reference pass through the real path. The [release matrix](04-ACCEPTANCE-MATRIX.md) tracks the remaining gates.
 
 No code, infrastructure provisioning, external publication or paid model call is authorized merely by a document saying it is planned.
 
 ## Documentation verification
 
-Checked 2026-12-29: both JSON registers parse; all 21 requirement IDs, titles, owners and acceptance conditions match the matrix; all 16 local Markdown links resolve; three candidate base/fix pairs have full revision identifiers. Required product gates remain `NOT_RUN`. Character checks found no em dashes or replacement characters.
+Checked 2026-12-30. Both JSON registers parse. All 21 requirement rows match the matrix, all 32 local Markdown links resolve, and task revision pins and acceptance statuses are preserved. The six scripted cases account for seven attempts, five valid grades and three accepts.
 
-An independent read-only documentation review identified recovery and prerequisite ambiguities. The amended contracts were rechecked with no remaining material finding in those sections. This review did not execute product code or establish runtime/security correctness.
+The earlier baseline received an independent documentation review. Product execution, runtime isolation and recovery remain unverified.

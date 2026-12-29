@@ -4,6 +4,8 @@ No product gate has been run. [requirements.json](requirements.json) records the
 
 An evidence record needs the code/image/configuration revision, command, expected result recorded before execution, actual result, relevant logs and reviewer. Proposed evidence names below do not refer to files that already exist.
 
+Use the [scripted cases](08-FIRST-SCRIPTED-SLICE.md#scripted-run) for the first check of the job path. The complete requirements below govern release.
+
 ## P0: correctness and trust
 
 | ID | Requirement | Owner | Acceptance condition |
@@ -12,7 +14,7 @@ An evidence record needs the code/image/configuration revision, command, expecte
 | P0-02 | Shared interfaces and compatibility | A+B | Java/Python agree on versioned request, outcome and evidence schemas; selected backend revision passes the smoke adapter contract. |
 | P0-03 | Idempotent submission | A | Concurrent identical requests return one job; changed content under the same owner/key returns a conflict; restart preserves the result. |
 | P0-04 | Crash recovery and fencing | A | Kill a worker, allow takeover and submit the old generation's result. Only the current authorized attempt can commit; all attempts remain recorded. Finalizer crashes and exhausted attempts reach one recorded outcome without replaying model calls. Cancellation leaves no silent orphan. |
-| P0-05 | Qualified tasks and legitimate fixes | B | Buggy base fails, reference fix and an alternative valid fix pass, and regression behavior remains passing. |
+| P0-05 | Qualified tasks and legitimate fixes | B | Buggy base and an incomplete valid-path patch fail on their declared behavior, reference and independently authored legitimate fixes pass, and existing regressions pass. |
 | P0-06 | Submitted-code and verdict separation | B | Import-time or execution-time tampering cannot change trusted assertions, private assets or final-result storage. Test actual permissions and bounded input/output handling. |
 | P0-07 | Credentials, egress and cross-job access | A+B | Untrusted execution cannot read model/DB credentials, control Docker, access another job or reach prohibited endpoints. Required model calls still work through the trusted driver. |
 | P0-08 | Adversarial control suite | B | NC-01 through NC-08 in the security document produce their declared outcomes. PC-01/PC-02 pass. Include held-out variants and report false accepts/rejects. |
@@ -36,7 +38,7 @@ An evidence record needs the code/image/configuration revision, command, expecte
 
 | ID | Requirement | Owner | Acceptance condition | Release rule |
 | --- | --- | --- | --- | --- |
-| P2-01 | Independent reproduction | Both; outside reviewer checks | A person who did not build the product reproduces the scripted acceptance bundle and records the actual result. | Required for the agreed portfolio outcome |
+| P2-01 | Independent reproduction | Both; outside reviewer checks | A person who did not build the product runs the scripted suite on a clean supported runtime, checks the crash history, and regrades the saved submission with the authorized pinned grader. | Required for the agreed portfolio outcome |
 | P2-02 | Technical report and failure record | B drafts; A checks | A short report links each result to its evidence, states limitations and includes failed/null runs. Publication requires a separate outward-action decision. | Required local release artifact |
 | P2-03 | Larger studies and additional surfaces | Both | Any added task/model/concurrency/UI feature has its own admitted scope, budget and evidence. | Deferred; never blocks v1 |
 
@@ -45,7 +47,7 @@ An evidence record needs the code/image/configuration revision, command, expecte
 | Scenario | Observable assertion |
 | --- | --- |
 | Duplicate submit races | One authoritative job exists; responses refer to it |
-| Dispatcher crashes after outbox delivery | Re-delivery does not create an untracked attempt or duplicate final publication |
+| Worker crashes around the database claim | Before claim commit the job remains queued. After commit the attempt remains visible and is eligible for lease recovery. |
 | Worker crashes after a provider request | Possible charge remains accounted for; no blind replay of the ambiguous call |
 | Old worker returns after takeover | Publication rejected by persisted generation/state check |
 | Cancel races with grading | Exactly one legal terminal transition; cleanup result and any committed evidence remain visible |

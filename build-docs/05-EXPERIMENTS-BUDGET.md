@@ -8,9 +8,9 @@ Working task source: [more-itertools/more-itertools](https://github.com/more-ite
 
 | Candidate | Behavior to qualify | Source review status |
 | --- | --- | --- |
-| TAL-PY-001 | `chunked_even` validates zero/negative chunk sizes without unintended source consumption | Upstream source and regression-test change read; runtime qualification pending |
+| TAL-PY-001 | `chunked_even` validates zero/negative chunk sizes without unintended source consumption | Reserve candidate for after E0. |
 | TAL-PY-002 | `replace` on empty input does not emit padding or call its predicate | First slice. Base and reference distinguished in Linux; list-only fix exposed missing iterator coverage. [Probe](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) |
-| TAL-PY-003 | A bounded backward slice of `peekable` does not consume an entire/infinite source | Upstream source and regression-test change read; runtime qualification pending |
+| TAL-PY-003 | A bounded backward slice of `peekable` does not consume an entire/infinite source | Reserve candidate for after E0. |
 
 These are engineering fixtures, not a representative benchmark or evidence of contamination-free reasoning. Public upstream fixes can be memorized. Derive held-out variants for the control suite and make only claims supported by the measured task population.
 
@@ -29,13 +29,13 @@ Never mount this document, the candidate register, reference-fix history or the 
 
 | Step | Purpose | Gate |
 | --- | --- | --- |
-| E0: scripted vertical slice | One task through job API, runner, grading and evidence | Known base/fix outcomes correct; no model cost |
-| E1: integrity controls | Declared positive/negative cases and stale-worker recovery | Mandatory correctness and trust gates pass |
+| E0: scripted vertical slice | One fixture through the real job path, then recovery and offline regrading | Exact [scripted case outcomes and counts](08-FIRST-SCRIPTED-SLICE.md#scripted-run), zero provider calls |
+| E1: release integrity controls | Exercise the remaining permissions, limits, cancellation and recovery cases | Applicable mandatory correctness and trust gates pass |
 | E2: small live cost pilot | Verify the approved model adapter and actual token/cost records | Stop within a planned $2 pilot reservation; no unresolved charge ambiguity |
 | E3: paired resource pilot | Measure sensitivity under the frozen protocol | Conditional on admitted tasks, E2 cost fit, hardware capacity and a frozen plan |
 | E4: larger or second-model study | Test generalization beyond the pilot | P2-03, deferred |
 
-E2 uses part of the first $25 API experiment allowance. It is not an extra allowance. Unused funds remain available to that experiment.
+E0 and E1 use existing local infrastructure and zero provider calls. E2 uses up to $2 of the first $25 API experiment allowance.
 
 ## Resource comparison
 

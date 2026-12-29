@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "status": "PLANNING",
   "requirements": [
     {
@@ -52,7 +52,7 @@
       "priority": "P0",
       "requirement": "Qualified tasks and legitimate fixes",
       "owner": "B",
-      "acceptance": "Buggy base fails, reference fix and an alternative valid fix pass, and regression behavior remains passing.",
+      "acceptance": "Buggy base and an incomplete valid-path patch fail on their declared behavior, reference and independently authored legitimate fixes pass, and existing regressions pass.",
       "mandatory_for_release": true,
       "evidence_status": "NOT_RUN",
       "evidence": [],
@@ -206,7 +206,7 @@
       "priority": "P2",
       "requirement": "Independent reproduction",
       "owner": "Both; outside reviewer checks",
-      "acceptance": "A person who did not build the product reproduces the scripted acceptance bundle and records the actual result.",
+      "acceptance": "A person who did not build the product runs the scripted suite on a clean supported runtime, checks the crash history, and regrades the saved submission with the authorized pinned grader.",
       "mandatory_for_release": true,
       "evidence_status": "NOT_RUN",
       "evidence": [],

@@ -56,6 +56,8 @@
         "buggy_base_fails",
         "source_only_reference_fix_passes",
         "alternative_valid_fix_passes",
+        "list_only_fix_fails_empty_iterator",
+        "nonempty_none_is_preserved",
         "existing_regressions_pass",
         "bounded_runtime_and_consumption",
         "protected_grader_controls_pass"
