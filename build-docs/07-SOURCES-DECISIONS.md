@@ -9,7 +9,7 @@ Checked: 2026-12-29. Source inspection supports this plan; it does not establish
 | Two builders, 200-240 team hours, Java/Python, no GPU dependency | Confirmed constraint | A+B use the delivery gates to control scope |
 | Verdict integrity and recovery are primary; resource sensitivity is secondary | Working default | A+B confirm scope before freezing implementation contracts |
 | Reuse Harbor task format; evaluate its backend before building equivalents | Proposed component choice | A+B pin a revision and pass P0-02; inspect actual verifier boundaries |
-| Three more-itertools patches form the initial task shortlist | Source-reviewed candidates only | B runs base/fix/alternative/regression admission; no task is admitted yet |
+| Start with TAL-PY-002 from the more-itertools shortlist | Focused base/fix/incomplete-fix probe recorded | B adds the iterator case and completes admission. [Probe evidence](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) |
 | Model/provider and exact dependency versions | Not selected | B records current price, model revision and request limits before any paid call; A+B lock dependencies before CI acceptance |
 | Local/private workspace first | Working default | A binds the API to loopback by default; remote access requires authenticated transport and verified caller identity. Owner fields are not authentication |
 | $25 first API experiment; $25/month infrastructure | Confirmed caps | A+B configure reservations and usage accounting; no purchase or provisioning performed |
@@ -39,11 +39,11 @@ Repository publication, account purchases and external report publication remain
 | GitHub [hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Standard Linux VM CI is an option | Public/private quotas differ; hosted VM CPU is not a controlled performance reference; ubuntu-slim is unsuitable for this Docker-in-Docker path |
 | DigitalOcean [Droplet prices](https://www.digitalocean.com/pricing/droplets) and [billing details](https://docs.digitalocean.com/products/droplets/details/pricing/) | Optional bounded reference VM: Basic Regular 4 vCPU/8 GiB, $0.07143/hour | Shared CPU; 200 allocated hours is about $14.29 compute. Continuous use is $48/month. Taxes, storage and retained resources are extra; powering off does not stop billing |
 
-Harbor source revision proposed for compatibility inspection: `f507d64c702b793ce48b08ce11ab7c95d37b5fc3` (2026-12-28). This is an evaluation pin, not an approved or tested dependency. Recheck sources and prices before implementation or provisioning.
+Harbor compatibility candidate: [v0.32.0](https://github.com/harbor-framework/harbor/releases/tag/v0.32.0), confirmed at `f507d64c702b793ce48b08ce11ab7c95d37b5fc3` (2026-12-28). The runtime smoke is pending. See the [backend decision](08-FIRST-SCRIPTED-SLICE.md) for the pass conditions.
 
 ## Task provenance and rejected candidates
 
-The [candidate register](pilot-tasks.json) pins source-only fixes and upstream regression locations. We read upstream changes; we did not execute them. The upstream repository reports an MIT license; retain its license and notices when material is reused.
+The [candidate register](pilot-tasks.json) pins source-only fixes and upstream regression locations. Only TAL-PY-002 has a focused execution receipt. The upstream repository reports an MIT license; retain its license and notices when material is reused.
 
 | Candidate | Source finding | Decision |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Talvyr build documents
 
-Updated: 2026-12-29. Status: planning baseline; application implementation and acceptance tests have not started.
+Updated: 2026-12-30. Status: planning baseline with a focused fixture probe. Application implementation and product acceptance tests have not started.
 
 Outcome: an outside engineer can reproduce a correct patch passing, a declared cheating patch failing, and recovery from a worker crash, with inspectable evidence.
 
@@ -15,6 +15,7 @@ Outcome: an outside engineer can reproduce a correct patch passing, a declared c
 | [Experiments and budget](05-EXPERIMENTS-BUDGET.md) | Task selection, experimental claims, API and infrastructure limits |
 | [Delivery and operations](06-DELIVERY-OPERATIONS.md) | Work sequence, deployment, CI, backup, cleanup and release gates |
 | [Sources and decisions](07-SOURCES-DECISIONS.md) | Primary evidence, working defaults and unresolved execution gates |
+| [First scripted slice](08-FIRST-SCRIPTED-SLICE.md) | What to build first, the fixture probe and the reviewer evidence |
 | [Requirements register](requirements.json) | Machine-readable priorities and evidence status |
 | [Pilot task candidates](pilot-tasks.json) | Exact upstream base/fix revisions and admission checks |
 
@@ -50,11 +51,11 @@ Use verdict integrity and crash recovery as the primary v1 scope, with resource 
 
 Docker Desktop is installed and its engine responded during the latest read-only probe: Linux Engine 29.1.3, cgroups v2, 8 reported CPUs and approximately 3.74 GiB engine RAM. Host RAM is approximately 7.8 GiB. A previous daemon connection failure was followed by this successful check.
 
-No container was started for this review. Actual CPU/RAM/PID/network enforcement is untested. The engine's reported CPU count is not a guarantee of exclusive CPU access. A 4 GiB sandbox profile needs a larger engine/host allocation, plus room for the control plane, database and runtime overhead.
+The first fixture probe ran in bounded containers. Product-level CPU/RAM/PID/network enforcement is untested. The engine's reported CPU count is not a guarantee of exclusive CPU access. A 4 GiB sandbox profile needs a larger engine/host allocation, plus room for the control plane, database and runtime overhead.
 
 ## First implementation gate
 
-Admit one task from [the candidate register](pilot-tasks.json), prove buggy-base failure and reference-fix success in a bounded Linux run, then send that result through the Java job API and persistent evidence path. Stop and correct the fixture if either result is wrong. Only expand after this slice works.
+Finish admitting `TAL-PY-002`, the candidate with a [recorded base, reference and incomplete-fix probe](08-FIRST-SCRIPTED-SLICE.md). Then carry its outcomes through the Java job API and persistent evidence path, and demonstrate one worker recovery. Use the evidence from this slice to decide when to expand.
 
 No code, infrastructure provisioning, external publication or paid model call is authorized merely by a document saying it is planned.
 
