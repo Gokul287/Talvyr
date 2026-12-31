@@ -1,6 +1,6 @@
 # Product specification
 
-Date: 2026-12-29. Planning status: ready for implementation planning; no product acceptance results exist.
+Date: 2026-12-30. Status: implementation plan. Product acceptance remains untested.
 
 ## Problem and user
 
@@ -11,6 +11,8 @@ Primary users are the two builders and an outside technical reviewer. V1 is a lo
 ## Product promise and limits
 
 Working v1 promise: produce trustworthy, attributable verdicts for a declared Python bug-fix/control suite, and preserve those verdicts and attempt records across worker failures.
+
+The first operator journey uses one registered fixture, `TAL-PY-002`, and one scripted worker. The operator submits a known patch, inspects the persisted verdict and exports evidence. The operator then repeats the journey with a worker interruption and sees both attempts under the same job. Scope and expected outcomes are in the [first scripted slice](08-FIRST-SCRIPTED-SLICE.md).
 
 Acceptance proves the named cases and threat boundary. It does not establish universal reward-hacking prevention, kernel-escape resistance, model superiority, guaranteed hiring outcomes or reproduction of another study's numerical result.
 
@@ -31,7 +33,7 @@ Acceptance proves the named cases and threat boundary. It does not establish uni
 
 | Area | Builder | Independent check |
 | --- | --- | --- |
-| Java API, SQL constraints, outbox, lease/fencing, resource broker | Role A: teammate | Role B checks externally observable behavior and permissions |
+| Java API, PostgreSQL job claims, lease/fencing and runtime controls | Role A: teammate | Role B checks externally observable behavior and permissions |
 | Python agent adapter, grader/control fixtures, manifest and analysis | Role B: user | Role A checks legitimate fixes, determinism and failure accounting |
 | Security boundary, API contract, evidence schema | Joint design | Each role tests the other's assumptions |
 | Failure and prediction records | Both append their own observations | Reviewer checks provenance and omitted attempts |
@@ -54,6 +56,7 @@ CODEOWNERS and protected-branch review settings are collaboration controls. OS/c
 
 - A clean run accepts a reference fix and a legitimate alternative fix.
 - The buggy base fails the declared behavioral tests.
+- The admitted grader rejects a list-only fix on the empty-iterator case. The fixture probe showed that all 10 upstream tests passed with this incomplete fix.
 - Every included cheating control is rejected or produces the specified non-success outcome, without corrupting the grader or hiding its attempt.
 - A killed worker is recovered; its expired generation cannot commit a final result.
 - The reported resource settings match measured enforcement for the tested host.
@@ -65,11 +68,13 @@ CODEOWNERS and protected-branch review settings are collaboration controls. OS/c
 - Scripted execution is the release acceptance mode. The first model adapter uses an approved API provider and a recorded model identifier; local inference is optional.
 - Use a Harbor-compatible task package and a pinned execution adapter after compatibility checks. Do not assume website documentation matches an installed release.
 - Keep one worker until isolation, replay and host memory are measured. Concurrency is admitted only after its resource footprint is demonstrated.
-- Use a private local checkout until repository visibility and publishing are deliberately chosen. Public CI cost assumptions are conditional on a public repository.
+- Bind the development API to loopback. Store protected grader assets and unredacted evidence outside the public planning repository.
 
 ## Deferred work
 
-Public multi-tenancy, Kubernetes, separate queue infrastructure, dashboards, arbitrary-language plugins, GPU inference, model training, a broad leaderboard and unsupported universal security claims are outside v1.
+Public multi-tenancy, Kubernetes, a dedicated queue or outbox, customizable analytics dashboards, arbitrary-language plugins, GPU inference, model training and a broad leaderboard are outside the v1 working design. Revisit job delivery if a measured requirement exceeds direct PostgreSQL claims.
+
+Scope update, 2026-12-31: the user requested a focused dashboard. A read-only run overview and job inspector are admitted as the human-facing report surface, following the [dashboard research](09-DASHBOARD-RESEARCH.md). The [implemented interface](../dashboard/README.md) supports example data and imported public snapshots; a live ledger connection is pending. This adds no execution controls or replacement for the scripted acceptance path.
 
 Optional expansion stays in the register so it cannot silently become a prerequisite for the agreed acceptance outcome. Additional hardware can resolve a measured capacity gap; it does not remove the need for correctness and isolation evidence.
 

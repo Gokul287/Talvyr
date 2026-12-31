@@ -44,7 +44,7 @@ For the initial function/iterator tasks, exercise submitted modules inside a low
 
 Tests must demonstrate that import-time side effects or changes to the worker's pytest/reporting environment cannot change the trusted verdict. The trusted grader treats worker output, claimed exit status and elapsed times as observations to validate, not as an authoritative reward.
 
-Harbor documents verifier separation and artifact sanitization. Its current changelog places additional Worker safeguards under `Unreleased`. Pin and inspect the chosen implementation, then test this boundary; do not infer protection from the library name or a static lint result alone.
+The fixture probe ran upstream tests in the same process as known source. Before running untrusted submissions, check that private assertions, credentials and result writes stay outside the submitted-code worker. Run that check inside the verifier environment if Harbor supplies one.
 
 ## Task admission
 
@@ -57,6 +57,7 @@ Admission requires:
 3. Existing passing behavior remains passing.
 4. A separately implemented legitimate alternative fix is accepted.
 5. The task is stable enough for the stated protocol and fits the selected profile; measured duration/memory are recorded.
+6. An ordinary incomplete implementation fails the specific behavior it omits. For `TAL-PY-002`, check empty lists and iterators, zero predicate calls on both, and preservation of real `None` values in nonempty input. The list-only control must pass the patch-path check and fail the behavior check.
 
 Keep upstream regression tests and reference source fixes out of the agent's grading-secret paths and history. Expose only the task's declared workspace; omit reference-fix history and protected answer files. Public tasks may be memorized: no contamination-free or post-training claim follows from a recent commit date.
 

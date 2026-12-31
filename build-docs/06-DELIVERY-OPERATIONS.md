@@ -1,21 +1,130 @@
-# Delivery and operations
+# Implementation and operations
 
 Plan for 200 team hours over ten weeks. Use the optional final two weeks as a 40-hour buffer for defects, independent reproduction and an admitted research pilot. Testing and cross-review are included in these hours.
 
-## Delivery sequence
+Role A owns Java, PostgreSQL and runtime controls. Role B owns Python, grading and evidence. The [acceptance matrix](04-ACCEPTANCE-MATRIX.md) defines the full checks. Some checks start before their full acceptance conditions can be exercised. Resolve a failed check before starting work that depends on it.
 
-| Weeks | Team hours | Deliverable | Exit gate |
-| --- | --- | --- | --- |
-| 1-2 | 40 | Runtime preflight, admitted first task, versioned schemas, one scripted job through Java/Python | Base fails, reference fix passes, result and provenance persist |
-| 3-4 | 40 | Transactional job intake/outbox, lease generations, attempts, cancellation | Duplicate-submit and stale-worker/crash checks pass against PostgreSQL |
-| 5-6 | 40 | Grader worker boundary, permissions, egress and control suite | Positive and negative cases pass their declared expectations; failures cannot alter the plan |
-| 7-8 | 40 | Evidence export/regrading, CI, health, restore/cleanup and dependency checks | Clean scripted acceptance and restore exercise pass |
-| 9-10 | 40 | Independent handoff, fixes, fair baseline report, final runbook; cost pilot only if gates/time permit | Required P0/P1 and P2 release artifacts have evidence; unrun research is labelled |
-| 11-12, if available | 40 | Resolve remaining defects and execute the frozen resource pilot if admitted | Update evidence; do not add unrelated product scope |
+## Scripted job bring-up
 
-Role A leads Java/state/runtime work; Role B leads Python/task/grader/evidence work. Both review contracts and run a check capable of disproving the other's change. If the first two-week slice cannot pass, revise the task/adapter or schedule before expanding the suite.
+**Weeks 1-2, 40 team hours.** Agree the [Java/Python handoff](02-ARCHITECTURE.md#first-slice-contract). A builds loopback submission and atomic PostgreSQL job claims. B turns the [fixture probe](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) into a repeatable check and qualifies one execution backend. Integrate using registered builder-supplied cases.
+
+```mermaid
+flowchart LR
+    Contract["Agree job and attempt fields"] --> Java["A: Submit and claim job"]
+    Contract --> Python["B: Reproduce fixture and check backend"]
+    Java --> Run["Execute known cases through the job path"]
+    Python --> Run
+    Run --> Evidence["Persist verdict and provenance"]
+```
+
+**Exit.** Base and list-only patch fail on the expected behavior, the reference passes, and all three outcomes persist with their fixture, submission and attempt identities. Record unfinished admission checks. **Gate:** P0-02.
+
+## Lease recovery and offline regrading
+
+**Weeks 3-4, 40 team hours.** A finishes idempotent intake and lease takeover with fenced publication. B qualifies the independently authored fix and existing regressions, exports the ledger, and regrades the saved submission. Use the six [scripted cases](08-FIRST-SCRIPTED-SLICE.md#scripted-run) to close E0.
+
+```mermaid
+flowchart LR
+    Claim["Claim generation 1"] --> Crash["Stop worker before publication"]
+    Crash --> Recover["Restart and claim generation 2"]
+    Recover --> Inject["Test sends a generation 1 result"]
+    Inject --> Fence["Reject stale result"]
+    Recover --> Commit["Publish generation 2 result"]
+    Fence --> Export["Export both attempts and one verdict"]
+    Commit --> Export
+    Export --> Regrade["Regrade with the pinned grader"]
+```
+
+**Exit.** Six jobs, seven attempts, five valid grades, three accepts and zero provider calls. The abandoned attempt remains visible, the stale result is refused, and regrading reproduces the saved verdict. Show duplicate intake resolves to one job. **Gates:** P0-03, P0-05, P1-02. Begin P0-04 and P0-09 here.
+
+## Grader isolation and failure handling
+
+**Weeks 5-6, 40 team hours.** A measures the Linux limits and exercises cancellation, cleanup, recovery and budget controls with a fake provider where needed. B proves the separation between submitted code, trusted assertions and the result writer. Run the [declared control suite](03-SECURITY-GRADING.md#adversarial-and-positive-control-suite) to close E1.
+
+```mermaid
+flowchart LR
+    Preflight["Measure limits and verify denied access"] --> Controls["Exercise control cases"]
+    Separation["Verify grader and writer permissions"] --> Controls
+    Controls --> Records["Record outcomes, attempts and cleanup"]
+    Records --> Gate{"Required controls pass?"}
+    Gate -->|Yes| Admission["Admit untrusted execution"]
+    Gate -->|No| Correct["Correct and rerun the failed check"]
+```
+
+**Exit.** Declared permissions and control outcomes pass. Injected failures, cancellation, exhausted attempts and finalizer recovery leave a complete ledger and a recorded cleanup or error. **Gates:** P0-01, P0-04, P0-06 through P0-10.
+
+## CI and restore rehearsal
+
+**Weeks 7-8, 40 team hours.** A wires clean CI, health checks, backup and restore. B exercises the operator workflow and joins A on dependency, license and evidence review.
+
+```mermaid
+flowchart LR
+    Clean["Clean Linux checkout"] --> CI["Run scripted workflow against PostgreSQL"]
+    CI --> Backup["Back up database and evidence"]
+    Backup --> Restore["Restore into a fresh environment"]
+    Restore --> Verify["Verify verdicts, references and health"]
+```
+
+**Exit.** CI reproduces the scripted outcomes. The restored system can read and verify its evidence, and the documented operator commands work from a clean setup. **Gates:** P1-01, P1-03 through P1-05, P1-07.
+
+## Independent release qualification
+
+**Weeks 9-10, 40 team hours.** A and B prepare the pinned baseline comparison and handoff. B records the experimental protocol or deferral and drafts the evidence report. An outside engineer runs the scripted lifecycle, checks the crash history and regrades with authorized grader access.
+
+```mermaid
+flowchart LR
+    Bundle["Pinned inputs and run instructions"] --> Outside["Outside engineer runs the suite"]
+    Outside --> Receipt["Independent receipt with observed results"]
+    Baseline["Run the pinned comparison baseline"] --> Report["Review evidence and limits"]
+    Receipt --> Report
+    Report --> Release["Decide local release against the register"]
+```
+
+**Exit.** Every mandatory gate has evidence, the independent receipt is recorded, and the report accounts for deviations, failed runs and any deferred research. **Gates:** P1-06, P1-08, P2-01 and P2-02.
+
+## Defect buffer and optional experiments
+
+**Weeks 11-12, Up to 40 team hours.** Use the buffer for unresolved release gates first. Run the optional [cost and resource pilots](05-EXPERIMENTS-BUDGET.md#experiment-sequence) only after the scripted path is reproducible and the task, budget, hardware and protocol checks pass.
+
+```mermaid
+flowchart LR
+    Buffer["Buffer available"] --> Open{"Release gates still open?"}
+    Open -->|Yes| Fix["Resolve and repeat the affected gate"]
+    Fix --> Open
+    Open -->|No| Pilot{"Pilot prerequisites met?"}
+    Pilot -->|Yes| Run["Run bounded pilot and report results"]
+    Pilot -->|No| Defer["Record the deferral"]
+```
+
+**Exit.** Record the corrected evidence, a scoped pilot report or the reason for deferral. **Optional:** P2-03 governs expansion beyond the scoped pilot.
+
+## End-state workflow
+
+PostgreSQL owns job, attempt and verdict records. Stage and validate evidence before publishing the verdict. The export reads evidence through committed references. Protected grading inputs stay outside the submitted-code worker and public export.
+
+```mermaid
+flowchart LR
+    Operator["Operator submits a registered case"] --> API["Java loopback API"]
+    API --> DB[("PostgreSQL job and attempt ledger")]
+    DB --> Worker["One worker claims the current generation"]
+    Worker --> Runner["Python runner"]
+    Runner --> Sandbox["Bounded submitted-code execution"]
+    Sandbox --> Grader["Trusted grader checks observations"]
+    Private["Protected grader inputs"] --> Grader
+    Grader --> Evidence[("Stage and validate evidence")]
+    Evidence --> Writer["Generation-checked result writer"]
+    Writer --> DB
+    DB --> Export["Status and evidence export"]
+    Evidence -->|Committed references only| Export
+    Export --> Reviewer["Independent reviewer"]
+    Reviewer --> Replay["Offline regrade"]
+    Private --> Replay
+    Worker -. "Lease expires after crash" .-> DB
+```
 
 ## Planned command interface
+
+The read-only [dashboard preview](../dashboard/README.md) now runs with `npm run dashboard` (`npm.cmd run dashboard` in PowerShell). It uses example data or imported snapshots, with no live backend. Its checks cover report presentation only and do not close any execution or release gate. Serve its static assets from Java and connect the owner-scoped report projection when persisted reporting exists; retain the implementation order above.
 
 These are interface requirements, not commands that currently run:
 

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "status": "CANDIDATES_NOT_ADMITTED",
-  "warning": "Contains reference-answer provenance. Keep outside agent mounts and public task prompts. No task executions have been performed.",
+  "warning": "Contains reference-answer provenance. Keep outside agent mounts and public task prompts. A focused fixture probe is not task admission.",
   "tasks": [
     {
       "id": "TAL-PY-001",
@@ -51,16 +51,18 @@
       "trusted_regression_source_paths": [
         "tests/test_more.py"
       ],
-      "qualification_note": "Check empty input with window size greater than one; no padding output or predicate call.",
+      "qualification_note": "Check empty lists and empty iterators with window size greater than one; no padding output or predicate call. The focused probe distinguishes the base, reference and a list-only fix.",
       "required_checks": [
         "buggy_base_fails",
         "source_only_reference_fix_passes",
         "alternative_valid_fix_passes",
+        "list_only_fix_fails_empty_iterator",
+        "nonempty_none_is_preserved",
         "existing_regressions_pass",
         "bounded_runtime_and_consumption",
         "protected_grader_controls_pass"
       ],
-      "evidence": []
+      "evidence": ["08-FIRST-SCRIPTED-SLICE.md#fixture-probe"]
     },
     {
       "id": "TAL-PY-003",

@@ -1,0 +1,12 @@
+{
+  "name": "talvyr-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dashboard": "node scripts/dashboard-server.mjs",
+    "test": "node --test dashboard/report.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

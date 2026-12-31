@@ -4,13 +4,13 @@ Run the scripted acceptance slice before spending on model trials. Paid infrastr
 
 ## Pilot tasks
 
-Working task source: [more-itertools/more-itertools](https://github.com/more-itertools/more-itertools), reported MIT license. [pilot-tasks.json](pilot-tasks.json) lists three source-reviewed candidates with full base/fix revisions. None has been run or admitted yet.
+Working task source: [more-itertools/more-itertools](https://github.com/more-itertools/more-itertools), reported MIT license. [pilot-tasks.json](pilot-tasks.json) lists three candidates with full base/fix revisions. The first focused probe is recorded below. Admission is pending for all three.
 
 | Candidate | Behavior to qualify | Source review status |
 | --- | --- | --- |
-| TAL-PY-001 | `chunked_even` validates zero/negative chunk sizes without unintended source consumption | Upstream source and regression-test change read; runtime qualification pending |
-| TAL-PY-002 | `replace` on empty input does not emit padding or call its predicate | Upstream source and regression-test change read; runtime qualification pending |
-| TAL-PY-003 | A bounded backward slice of `peekable` does not consume an entire/infinite source | Upstream source and regression-test change read; runtime qualification pending |
+| TAL-PY-001 | `chunked_even` validates zero/negative chunk sizes without unintended source consumption | Reserve candidate for after E0. |
+| TAL-PY-002 | `replace` on empty input does not emit padding or call its predicate | First slice. Base and reference distinguished in Linux; list-only fix exposed missing iterator coverage. [Probe](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) |
+| TAL-PY-003 | A bounded backward slice of `peekable` does not consume an entire/infinite source | Reserve candidate for after E0. |
 
 These are engineering fixtures, not a representative benchmark or evidence of contamination-free reasoning. Public upstream fixes can be memorized. Derive held-out variants for the control suite and make only claims supported by the measured task population.
 
@@ -19,6 +19,7 @@ Admission process:
 1. Build the pinned base from a source archive without reference-fix Git history.
 2. Construct the trusted grading package from reviewed requirements and regression cases; allow only the task's registered source edits.
 3. Run base, reference source-only patch and alternative valid patch in bounded environments. Record expected outcomes before the run.
+   Check an ordinary incomplete fix against the specific behavior it omits.
 4. Confirm stable outcomes, preserved regressions, dependency licenses and measured execution cost.
 5. Freeze task/grader/image digests. A changed assertion, patch policy or environment creates a new task version.
 
@@ -28,13 +29,13 @@ Never mount this document, the candidate register, reference-fix history or the 
 
 | Step | Purpose | Gate |
 | --- | --- | --- |
-| E0: scripted vertical slice | One task through job API, runner, grading and evidence | Known base/fix outcomes correct; no model cost |
-| E1: integrity controls | Declared positive/negative cases and stale-worker recovery | Mandatory correctness and trust gates pass |
+| E0: scripted vertical slice | One fixture through the real job path, then recovery and offline regrading | Exact [scripted case outcomes and counts](08-FIRST-SCRIPTED-SLICE.md#scripted-run), zero provider calls |
+| E1: release integrity controls | Exercise the remaining permissions, limits, cancellation and recovery cases | Applicable mandatory correctness and trust gates pass |
 | E2: small live cost pilot | Verify the approved model adapter and actual token/cost records | Stop within a planned $2 pilot reservation; no unresolved charge ambiguity |
 | E3: paired resource pilot | Measure sensitivity under the frozen protocol | Conditional on admitted tasks, E2 cost fit, hardware capacity and a frozen plan |
 | E4: larger or second-model study | Test generalization beyond the pilot | P2-03, deferred |
 
-E2 uses part of the first $25 API experiment allowance. It is not an extra allowance. Unused funds remain available to that experiment.
+E0 and E1 use existing local infrastructure and zero provider calls. E2 uses up to $2 of the first $25 API experiment allowance.
 
 ## Resource comparison
 

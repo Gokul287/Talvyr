@@ -1,13 +1,13 @@
 # Architecture and observable contracts
 
-Status: proposed implementation contracts. No endpoints or commands below currently exist.
+Status: proposed implementation contracts. No endpoints or commands below currently exist. A [static dashboard](../dashboard/README.md) implements read-only snapshot review; it is not yet connected to the planned API.
 
 ## Components and trust boundaries
 
 ```mermaid
 flowchart TD
     CLI[Operator CLI] --> API[Java job API]
-    API --> DB[(PostgreSQL jobs / attempts / outbox / events)]
+    API --> DB[(PostgreSQL jobs / attempts / events)]
     DB --> DISPATCH[Java dispatcher and lease manager]
     DISPATCH --> DRIVER[Trusted Python model and execution adapter]
     DRIVER --> MODEL[Approved model API]
@@ -36,7 +36,7 @@ The grader may use a separate container, but the submitted module must still exe
 | Grading worker | Review existing isolated-worker support before implementing an equivalent | Verify the selected revision and the actual submitted-code trust boundary |
 | Integration tests | JUnit/Testcontainers and pytest | Assert externally observable contracts against real PostgreSQL/Linux containers |
 
-Harbor candidate revision: `f507d64c702b793ce48b08ce11ab7c95d37b5fc3`, observed on 2026-12-29. This is an evaluation pin, not an approved or tested production dependency. Features listed under `Unreleased`, including the documented Worker mitigation, require source and behavior checks. If the adapter fails the acceptance contract, record the failure and choose a supported revision or implement the narrow missing adapter; do not quietly weaken the requirement.
+Harbor compatibility candidate: [v0.32.0](https://github.com/harbor-framework/harbor/releases/tag/v0.32.0) at `f507d64c702b793ce48b08ce11ab7c95d37b5fc3`. Qualify the pinned backend against outcomes, cleanup and the verifier boundary before integration. Use the narrow Docker fallback in the [first scripted slice](08-FIRST-SCRIPTED-SLICE.md) if that check fails.
 
 Java owns authoritative scheduling and retry policy. Disable independent backend trial retries where supported; discover any implicit provider retries during compatibility testing. A dependency unable to expose attempts, cancellation and cleanup cannot be treated as a transparent backend.
 
@@ -54,6 +54,8 @@ Java owns authoritative scheduling and retry policy. Disable independent backend
 
 ## Planned API
 
+The focused dashboard is a presentation of the existing read-only report/export surface. Its versioned [public snapshot projection](../dashboard/README.md#public-dashboard-snapshot-v1) includes frozen planned IDs, jobs, attempts, public provenance and cost accounting. Java must produce this projection from an authorized consistent ledger read when implemented. A run-summary endpoint is still pending; single-job endpoints below do not imply a listing contract exists. The browser neither schedules jobs nor derives trusted verdicts. See the [research and scope decisions](09-DASHBOARD-RESEARCH.md).
+
 | Endpoint | Contract |
 | --- | --- |
 | `POST /v1/jobs` | Validates a registered task/plan/resource profile; requires an idempotency key; returns job ID and current state |
@@ -63,6 +65,19 @@ Java owns authoritative scheduling and retry policy. Disable independent backend
 | `GET /health` | Process readiness; liveness and dependency readiness are distinguishable |
 
 Accepted requests name registered immutable manifests and approved image digests. They cannot supply arbitrary Docker flags, host mounts, executable host commands or grader credentials. Proposed error classes: `INVALID_REQUEST`, `IDEMPOTENCY_CONFLICT`, `UNAUTHORIZED`, `TASK_NOT_ADMITTED`, `UNSUPPORTED_PROFILE`, `BUDGET_EXCEEDED` and `NOT_FOUND`. API schemas and reason codes are versioned and shared across Java/Python.
+
+## First slice contract
+
+| Handoff | Minimum fields or behavior |
+| --- | --- |
+| Operator to Java | Submit a registered scripted case and an idempotency key. The registration fixes the task version, submission digest and runtime profile. Return the job ID and state. |
+| Java to Python | Send the schema version, job ID, attempt ID, lease generation, fixture version, submission reference and runtime profile. Resolve fixtures from the local registry. |
+| Python to Java | Return the same job, attempt and generation, observed outcome and reason, and bounded evidence references. Java validates identity and owns the authoritative commit. |
+| Java to reviewer | Return the job state, attempts, authoritative outcome and redacted evidence export. Include the fixture, submission and grader identifiers needed for offline regrading. |
+
+The Java worker polls PostgreSQL. A claim changes the job state and creates its attempt and lease generation in one transaction. A crash before the transaction commits leaves a queued job. A crash after commit leaves a visible attempt that lease recovery can abandon. One worker and direct database claims are sufficient for the first release design.
+
+While building the path, the local development profile may use builder-registered cases with pinned inputs before admission. Release acceptance uses admitted fixtures. The caller selects registered case IDs in either profile.
 
 An idempotency key is scoped to its authenticated owner. Canonical request bytes and a digest are stored with the first request. Same owner/key plus identical canonical payload returns the existing job; a changed payload returns a conflict. Simultaneous first requests are resolved by a database constraint/transaction, not only an application-side lookup.
 

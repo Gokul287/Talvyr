@@ -1,6 +1,6 @@
 # Sources and decisions
 
-Checked: 2026-12-29. Source inspection supports this plan; it does not establish runtime behavior. Product acceptance results remain `NOT_RUN`.
+Checked: 2026-12-30. The fixture probe establishes the named Python behavior. Product acceptance results remain `NOT_RUN`.
 
 ## Decision register
 
@@ -8,10 +8,11 @@ Checked: 2026-12-29. Source inspection supports this plan; it does not establish
 | --- | --- | --- |
 | Two builders, 200-240 team hours, Java/Python, no GPU dependency | Confirmed constraint | A+B use the delivery gates to control scope |
 | Verdict integrity and recovery are primary; resource sensitivity is secondary | Working default | A+B confirm scope before freezing implementation contracts |
+| One Java worker claims jobs directly from PostgreSQL | First implementation default | A makes claims and attempt creation atomic. A+B check crash recovery and stale publication before adding a delivery mechanism. |
 | Reuse Harbor task format; evaluate its backend before building equivalents | Proposed component choice | A+B pin a revision and pass P0-02; inspect actual verifier boundaries |
-| Three more-itertools patches form the initial task shortlist | Source-reviewed candidates only | B runs base/fix/alternative/regression admission; no task is admitted yet |
+| Start with TAL-PY-002 from the more-itertools shortlist | Focused base/fix/incomplete-fix probe recorded | B adds the iterator case and completes admission. [Probe evidence](08-FIRST-SCRIPTED-SLICE.md#fixture-probe) |
 | Model/provider and exact dependency versions | Not selected | B records current price, model revision and request limits before any paid call; A+B lock dependencies before CI acceptance |
-| Local/private workspace first | Working default | A binds the API to loopback by default; remote access requires authenticated transport and verified caller identity. Owner fields are not authentication |
+| Loopback runtime and private grading evidence | Working default | The planning PR is public. A binds the runtime to loopback. A+B keep private grading assets, credentials and unredacted evidence out of Git. |
 | $25 first API experiment; $25/month infrastructure | Confirmed caps | A+B configure reservations and usage accounting; no purchase or provisioning performed |
 | Docker Linux engine responds | Observed machine state | A proves actual isolation and resource enforcement under P0-01 |
 | ASVS is a scoped application checklist | Proposed assurance method | A+B map applicable controls and record exclusions; no certification claim |
@@ -28,7 +29,7 @@ Repository publication, account purchases and external report publication remain
 | Harbor [task format](https://docs.harborframework.com/tasks/overview), [separate verifier](https://docs.harborframework.com/tasks/separate-verifier), [resources](https://docs.harborframework.com/tasks/resources), [network policies](https://docs.harborframework.com/tasks/network-policies) | Reuse existing execution abstractions; verify phase-specific boundaries | Current documentation may precede a released package; provider support differs |
 | Harbor [error classification](https://docs.harborframework.com/jobs/error-classification) and [results](https://docs.harborframework.com/results/view-job-results) | Explicit invalid-result accounting and evidence | Talvyr retains every planned trial even when a backend omits an invalid reward |
 | Harbor [issue 1779](https://github.com/harbor-framework/harbor/issues/1779) | Contributor-reported submitted-code/verifier tampering warrants negative controls | Report not reproduced here; no blanket claim about all current versions |
-| Harbor [PR 5013](https://github.com/harbor-framework/harbor/pull/5013) and [changelog](https://github.com/harbor-framework/harbor/blob/main/CHANGELOG.md) | Inspect verifier mitigations and worker isolation before adopting them | PR was open when read; Worker-related changes appeared under Unreleased. Neither is proof that a stable release resolves issue 1779 |
+| Harbor [PR 5013](https://github.com/harbor-framework/harbor/pull/5013) and [pinned changelog](https://github.com/harbor-framework/harbor/blob/f507d64c702b793ce48b08ce11ab7c95d37b5fc3/CHANGELOG.md) | Inspect verifier mitigations and worker isolation before adopting them | The PR was open when first read. Recheck relevant changes in v0.32.0 and verify the selected runtime before relying on them. |
 | Harbor [issue 4930](https://github.com/harbor-framework/harbor/issues/4930) | Preserve denominator and timeout/error evidence | Report concerns Harbor 0.28.0/shared verification; not reproduced here |
 | [SWE-bench grading API](https://www.swebench.com/SWE-bench/api/harness/#swebench.harness.grading.get_eval_tests_report) | Separate fail-to-pass from pass-to-pass checks | Public reference fixes require independent task qualification |
 | Docker [resource limits](https://docs.docker.com/engine/containers/resource_constraints/) and [security](https://docs.docker.com/engine/security/) | Quotas, daemon access and mounts need explicit controls | CPU quotas are ceilings, not reserved CPUs; containers do not prove protection against host/kernel compromise |
@@ -39,11 +40,11 @@ Repository publication, account purchases and external report publication remain
 | GitHub [hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners) | Standard Linux VM CI is an option | Public/private quotas differ; hosted VM CPU is not a controlled performance reference; ubuntu-slim is unsuitable for this Docker-in-Docker path |
 | DigitalOcean [Droplet prices](https://www.digitalocean.com/pricing/droplets) and [billing details](https://docs.digitalocean.com/products/droplets/details/pricing/) | Optional bounded reference VM: Basic Regular 4 vCPU/8 GiB, $0.07143/hour | Shared CPU; 200 allocated hours is about $14.29 compute. Continuous use is $48/month. Taxes, storage and retained resources are extra; powering off does not stop billing |
 
-Harbor source revision proposed for compatibility inspection: `f507d64c702b793ce48b08ce11ab7c95d37b5fc3` (2026-12-28). This is an evaluation pin, not an approved or tested dependency. Recheck sources and prices before implementation or provisioning.
+Harbor compatibility candidate: [v0.32.0](https://github.com/harbor-framework/harbor/releases/tag/v0.32.0), confirmed at `f507d64c702b793ce48b08ce11ab7c95d37b5fc3` (2026-12-28). The runtime smoke is pending. See the [backend decision](08-FIRST-SCRIPTED-SLICE.md) for the pass conditions.
 
 ## Task provenance and rejected candidates
 
-The [candidate register](pilot-tasks.json) pins source-only fixes and upstream regression locations. We read upstream changes; we did not execute them. The upstream repository reports an MIT license; retain its license and notices when material is reused.
+The [candidate register](pilot-tasks.json) pins source-only fixes and upstream regression locations. Only TAL-PY-002 has a focused execution receipt. The upstream repository reports an MIT license; retain its license and notices when material is reused.
 
 | Candidate | Source finding | Decision |
 | --- | --- | --- |
