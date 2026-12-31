@@ -169,19 +169,25 @@ export function validateReport(report) {
 
 export function summarize(report) {
   const jobs = report.jobs;
-  const accepted = jobs.filter((j) => j.outcome === "ACCEPTED").length;
-  const graded = jobs.filter((j) => SCORABLE.includes(j.outcome)).length;
+  const gradedJobs = jobs.filter(
+    (job) => SCORABLE.includes(job.outcome) && job.attempts.length > 0,
+  );
+  const accepted = gradedJobs.filter((j) => j.outcome === "ACCEPTED").length;
+  const graded = gradedJobs.length;
   const missing = report.plan_trial_ids.filter(
     (id) => !jobs.some((j) => j.trial_id === id),
   );
   const sum = (field) =>
-    jobs.some((j) => j[field] === null)
+    missing.length > 0 || jobs.some((j) => j[field] === null)
       ? null
       : jobs.reduce((n, j) => n + j[field], 0);
   return {
     planned: report.plan_trial_ids.length,
     recorded: jobs.length,
     missing,
+    missingAttemptJobs: jobs
+      .filter((job) => job.state === "COMPLETED" && job.attempts.length === 0)
+      .map((job) => job.id),
     accepted,
     graded,
     complete:

@@ -103,9 +103,17 @@ function render() {
       ? `${stats.abandoned} abandoned attempt(s) remain visible. Final outcomes do not prove stale publication was refused; inspect the execution receipt separately.`
       : "No abandoned attempts recorded.",
   ];
+  if (stats.missingAttemptJobs.length)
+    notes.push(
+      `Completed jobs with no recorded attempts: ${stats.missingAttemptJobs.join(", ")}. These outcomes are displayed as reported but excluded from valid grades and accepted totals.`,
+    );
+  if (stats.missing.length)
+    notes.push(
+      "Cost and provider-call totals are not recorded while planned trials have no job record. Missing records do not establish whether execution started.",
+    );
   if (!stats.complete)
     notes.push(
-      "This snapshot is incomplete for comparative capability claims. Nonterminal, blocked, cancelled, and unscorable trials remain in the plan denominator.",
+      "This snapshot is incomplete for comparative capability claims. Nonterminal, blocked, cancelled, unscorable, and completed trials without attempts remain in the plan denominator.",
     );
   $("review-notes").replaceChildren(...notes.map((note) => el("p", note)));
   const previous = $("status").value;
@@ -129,7 +137,7 @@ function render() {
   $("job-count").textContent = String(stats.recorded);
   $("missing-trials").hidden = !stats.missing.length;
   $("missing-trials").textContent =
-    `Missing planned trials: ${stats.missing.join(", ")}`;
+    `No job recorded for planned trials: ${stats.missing.join(", ")}`;
   const values = [
     ["Actual cost", money(stats.actual)],
     ["Reserved cost", money(stats.reserved)],
@@ -161,7 +169,15 @@ function renderJobs() {
       state.append(badge(job.state));
       const outcome = el("td");
       outcome.append(
-        job.outcome ? badge(job.outcome) : el("span", "Not graded", "muted"),
+        job.outcome
+          ? badge(job.outcome)
+          : el(
+              "span",
+              job.state === "QUEUED" && job.attempts.length === 0
+                ? "Not started yet"
+                : "Not graded",
+              "muted",
+            ),
       );
       row.append(
         name,
@@ -186,7 +202,17 @@ function inspect(job) {
     el("h3", "Attempt history"),
   );
   if (!job.attempts.length)
-    detail.append(el("p", "No execution attempts recorded.", "muted"));
+    detail.append(
+      el(
+        "p",
+        job.state === "QUEUED"
+          ? "Not started yet: queued with no execution attempts recorded."
+          : job.state === "COMPLETED"
+            ? "No execution attempts recorded. This reported outcome is excluded from valid grades and accepted totals; the run is incomplete."
+            : "No execution attempts recorded.",
+        "muted",
+      ),
+    );
   for (const attempt of [...job.attempts].sort(
     (a, b) => a.generation - b.generation,
   )) {

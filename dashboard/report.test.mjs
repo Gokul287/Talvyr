@@ -64,6 +64,52 @@ test("unknown costs or call counts remain unknown rather than zero", () => {
   assert.equal(summarize(report).providerCalls, null);
 });
 
+test("a reported acceptance without attempts cannot complete a run or count as a valid grade", () => {
+  const report = copy();
+  report.jobs = [report.jobs[1]];
+  report.plan_trial_ids = [report.jobs[0].trial_id];
+  report.jobs[0].attempts = [];
+  const stats = summarize(validateReport(report));
+  assert.equal(stats.complete, false);
+  assert.equal(stats.graded, 0);
+  assert.equal(stats.accepted, 0);
+  assert.deepEqual(stats.missingAttemptJobs, ["job-reference"]);
+});
+
+test("missing job records leave run costs and provider calls unrecorded", () => {
+  for (const removeAll of [false, true]) {
+    const report = copy();
+    report.jobs[0].cost_usd = 0.25;
+    report.jobs[0].reserved_usd = 0.5;
+    report.jobs[0].provider_calls = 1;
+    if (removeAll) report.jobs = [];
+    else report.jobs.pop();
+    const stats = summarize(validateReport(report));
+    assert.equal(stats.actual, null);
+    assert.equal(stats.reserved, null);
+    assert.equal(stats.providerCalls, null);
+    assert.equal(stats.complete, false);
+    if (!removeAll) assert.equal(report.jobs[0].cost_usd, 0.25);
+  }
+});
+
+test("a recorded queued trial can have known zero usage without any attempts", () => {
+  const report = copy();
+  report.jobs = [report.jobs[0]];
+  report.plan_trial_ids = [report.jobs[0].trial_id];
+  Object.assign(report.jobs[0], {
+    state: "QUEUED",
+    outcome: null,
+    attempts: [],
+    evidence: null,
+  });
+  const stats = summarize(validateReport(report));
+  assert.equal(stats.complete, false);
+  assert.equal(stats.actual, 0);
+  assert.equal(stats.reserved, 0);
+  assert.equal(stats.providerCalls, 0);
+});
+
 test("all scorable outcomes complete a plan even when some solutions fail", () => {
   const report = copy();
   report.jobs[4].outcome = "TIMED_OUT";
