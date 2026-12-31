@@ -72,7 +72,9 @@ CODEOWNERS and protected-branch review settings are collaboration controls. OS/c
 
 ## Deferred work
 
-Public multi-tenancy, Kubernetes, a dedicated queue or outbox, dashboards, arbitrary-language plugins, GPU inference, model training and a broad leaderboard are outside the v1 working design. Revisit job delivery if a measured requirement exceeds direct PostgreSQL claims.
+Public multi-tenancy, Kubernetes, a dedicated queue or outbox, customizable analytics dashboards, arbitrary-language plugins, GPU inference, model training and a broad leaderboard are outside the v1 working design. Revisit job delivery if a measured requirement exceeds direct PostgreSQL claims.
+
+Scope update, 2026-12-31: the user requested a focused dashboard. A read-only run overview and job inspector are admitted as the human-facing report surface, following the [dashboard research](09-DASHBOARD-RESEARCH.md). The [implemented interface](../dashboard/README.md) supports example data and imported public snapshots; a live ledger connection is pending. This adds no execution controls or replacement for the scripted acceptance path.
 
 Optional expansion stays in the register so it cannot silently become a prerequisite for the agreed acceptance outcome. Additional hardware can resolve a measured capacity gap; it does not remove the need for correctness and isolation evidence.
 

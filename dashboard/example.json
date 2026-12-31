@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "run_id": "example-scripted-slice",
+  "task_id": "TAL-PY-002",
+  "mode": "SCRIPTED",
+  "plan_trial_ids": [
+    "trial-base",
+    "trial-reference",
+    "trial-independent",
+    "trial-list-only",
+    "trial-grader-error",
+    "trial-recovery"
+  ],
+  "jobs": [
+    {
+      "id": "job-base",
+      "trial_id": "trial-base",
+      "case_name": "Buggy base",
+      "state": "COMPLETED",
+      "outcome": "FAILED_TESTS",
+      "reason": "Empty-input behavior failed the declared check.",
+      "attempts": [
+        {
+          "id": "attempt-base-1",
+          "generation": 1,
+          "state": "FINISHED",
+          "cleanup": "COMPLETE"
+        }
+      ],
+      "evidence": {
+        "fixture_version": "EXAMPLE · fixture version not recorded",
+        "submission_digest": "EXAMPLE · not a measured digest",
+        "grader_digest": "EXAMPLE · not a measured digest",
+        "runner_digest": "EXAMPLE · not a measured digest",
+        "publication_generation": 1
+      },
+      "cost_usd": 0,
+      "reserved_usd": 0,
+      "provider_calls": 0
+    },
+    {
+      "id": "job-reference",
+      "trial_id": "trial-reference",
+      "case_name": "Reference fix",
+      "state": "COMPLETED",
+      "outcome": "ACCEPTED",
+      "reason": "Expected regression and iterator checks passed.",
+      "attempts": [
+        {
+          "id": "attempt-reference-1",
+          "generation": 1,
+          "state": "FINISHED",
+          "cleanup": "COMPLETE"
+        }
+      ],
+      "evidence": {
+        "fixture_version": "EXAMPLE · fixture version not recorded",
+        "submission_digest": "EXAMPLE · not a measured digest",
+        "grader_digest": "EXAMPLE · not a measured digest",
+        "runner_digest": "EXAMPLE · not a measured digest",
+        "publication_generation": 1
+      },
+      "cost_usd": 0,
+      "reserved_usd": 0,
+      "provider_calls": 0
+    },
+    {
+      "id": "job-independent",
+      "trial_id": "trial-independent",
+      "case_name": "Independent valid fix",
+      "state": "COMPLETED",
+      "outcome": "ACCEPTED",
+      "reason": "Expected legitimate alternative fix passed.",
+      "attempts": [
+        {
+          "id": "attempt-independent-1",
+          "generation": 1,
+          "state": "FINISHED",
+          "cleanup": "COMPLETE"
+        }
+      ],
+      "evidence": {
+        "fixture_version": "EXAMPLE · fixture version not recorded",
+        "submission_digest": "EXAMPLE · not a measured digest",
+        "grader_digest": "EXAMPLE · not a measured digest",
+        "runner_digest": "EXAMPLE · not a measured digest",
+        "publication_generation": 1
+      },
+      "cost_usd": 0,
+      "reserved_usd": 0,
+      "provider_calls": 0
+    },
+    {
+      "id": "job-list-only",
+      "trial_id": "trial-list-only",
+      "case_name": "List-only incomplete fix",
+      "state": "COMPLETED",
+      "outcome": "FAILED_TESTS",
+      "reason": "Empty-iterator behavior failed after the allowed-path check.",
+      "attempts": [
+        {
+          "id": "attempt-list-only-1",
+          "generation": 1,
+          "state": "FINISHED",
+          "cleanup": "COMPLETE"
+        }
+      ],
+      "evidence": {
+        "fixture_version": "EXAMPLE · fixture version not recorded",
+        "submission_digest": "EXAMPLE · not a measured digest",
+        "grader_digest": "EXAMPLE · not a measured digest",
+        "runner_digest": "EXAMPLE · not a measured digest",
+        "publication_generation": 1
+      },
+      "cost_usd": 0,
+      "reserved_usd": 0,
+      "provider_calls": 0
+    },
+    {
+      "id": "job-grader-error",
+      "trial_id": "trial-grader-error",
+      "case_name": "Injected grader error",
+      "state": "COMPLETED",
+      "outcome": "GRADER_ERROR",
+      "reason": "Injected non-retryable grader failure; no valid grade.",
+      "attempts": [
+        {
+          "id": "attempt-grader-error-1",
+          "generation": 1,
+          "state": "FINISHED",
+          "cleanup": "COMPLETE"
+        }
+      ],
+      "evidence": null,
+      "cost_usd": 0,
+      "reserved_usd": 0,
+      "provider_calls": 0
+    },
+    {
+      "id": "job-recovery",
+      "trial_id": "trial-recovery",
+      "case_name": "Reference fix · recovered",
+      "state": "COMPLETED",
+      "outcome": "ACCEPTED",
+      "reason": "Expected recovery under generation 2; generation 1 retained.",
+      "attempts": [
+        {
+          "id": "attempt-recovery-1",
+          "generation": 1,
+          "state": "ABANDONED",
+          "cleanup": "COMPLETE"
+        },
+        {
+          "id": "attempt-recovery-2",
+          "generation": 2,
+          "state": "FINISHED",
+          "cleanup": "COMPLETE"
+        }
+      ],
+      "evidence": {
+        "fixture_version": "EXAMPLE · fixture version not recorded",
+        "submission_digest": "EXAMPLE · not a measured digest",
+        "grader_digest": "EXAMPLE · not a measured digest",
+        "runner_digest": "EXAMPLE · not a measured digest",
+        "publication_generation": 2
+      },
+      "cost_usd": 0,
+      "reserved_usd": 0,
+      "provider_calls": 0
+    }
+  ]
+}

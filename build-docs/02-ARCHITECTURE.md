@@ -1,6 +1,6 @@
 # Architecture and observable contracts
 
-Status: proposed implementation contracts. No endpoints or commands below currently exist.
+Status: proposed implementation contracts. No endpoints or commands below currently exist. A [static dashboard](../dashboard/README.md) implements read-only snapshot review; it is not yet connected to the planned API.
 
 ## Components and trust boundaries
 
@@ -53,6 +53,8 @@ Java owns authoritative scheduling and retry policy. Disable independent backend
 | Evidence bundle | Provenance, events, observations, logs and a public result subset |
 
 ## Planned API
+
+The focused dashboard is a presentation of the existing read-only report/export surface. Its versioned [public snapshot projection](../dashboard/README.md#public-dashboard-snapshot-v1) includes frozen planned IDs, jobs, attempts, public provenance and cost accounting. Java must produce this projection from an authorized consistent ledger read when implemented. A run-summary endpoint is still pending; single-job endpoints below do not imply a listing contract exists. The browser neither schedules jobs nor derives trusted verdicts. See the [research and scope decisions](09-DASHBOARD-RESEARCH.md).
 
 | Endpoint | Contract |
 | --- | --- |

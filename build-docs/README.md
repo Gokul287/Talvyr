@@ -1,6 +1,6 @@
 # Talvyr build documents
 
-Updated: 2026-12-30. Status: implementation plan with a focused fixture probe. Application implementation and product acceptance tests have not started.
+Updated: 2026-12-31. Status: implementation plan with a focused fixture probe and a read-only snapshot dashboard. Control-plane/execution implementation and product acceptance tests have not started.
 
 Outcome: an outside engineer can reproduce a correct patch passing, a declared cheating patch failing, and recovery from a worker crash, with inspectable evidence.
 
@@ -29,6 +29,8 @@ See the [end-state workflow](06-DELIVERY-OPERATIONS.md#end-state-workflow) for h
 | [Experiments and budget](05-EXPERIMENTS-BUDGET.md) | Task selection, experimental claims, API and infrastructure limits |
 | [Implementation and operations](06-DELIVERY-OPERATIONS.md) | Implementation order, exit evidence, diagrams and operating procedures |
 | [Sources and decisions](07-SOURCES-DECISIONS.md) | Primary evidence, working defaults and unresolved execution gates |
+| [Dashboard research](09-DASHBOARD-RESEARCH.md) | Google SRE, Anthropic and Langfuse patterns; focused run overview and job inspection |
+| [Dashboard implementation](../dashboard/README.md) | Local preview, snapshot contract, verification and planned Spring Boot integration |
 | [Requirements register](requirements.json) | Machine-readable priorities and evidence status |
 | [Pilot task candidates](pilot-tasks.json) | Exact upstream base/fix revisions and admission checks |
 

@@ -124,6 +124,8 @@ flowchart LR
 
 ## Planned command interface
 
+The read-only [dashboard preview](../dashboard/README.md) now runs with `npm run dashboard` (`npm.cmd run dashboard` in PowerShell). It uses example data or imported snapshots, with no live backend. Its checks cover report presentation only and do not close any execution or release gate. Serve its static assets from Java and connect the owner-scoped report projection when persisted reporting exists; retain the implementation order above.
+
 These are interface requirements, not commands that currently run:
 
 | Planned command | Required behavior |

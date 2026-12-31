@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Talvyr · Run review</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"
+        ><span class="brand-mark">T</span> talvyr<span class="brand-dot"
+          >.</span
+        ></a
+      >
+      <p class="workspace">EVALUATION WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"
+          ><span aria-hidden="true">◫</span> Run overview</a
+        >
+        <a class="nav-item" href="#jobs"
+          ><span aria-hidden="true">≡</span> Job ledger</a
+        >
+        <a class="nav-item" href="#accounting"
+          ><span aria-hidden="true">↗</span> Accounting</a
+        >
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span> Local review<br /><small
+          >Read-only report snapshots<br />No execution controls</small
+        >
+      </div>
+    </aside>
+    <main id="overview">
+      <header class="topbar">
+        <span
+          >Workspace <span class="slash">/</span> Runs
+          <span class="slash">/</span>
+          <strong id="breadcrumb">Scripted slice</strong></span
+        ><span class="version">REPORT SCHEMA v1</span>
+      </header>
+      <div class="page">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">EVALUATION / RUN REVIEW</p>
+            <h1>Every verdict, accounted for.</h1>
+            <p class="subtitle">
+              Inspect outcomes, trace recovery, and review the evidence behind a
+              run.
+            </p>
+          </div>
+          <div class="actions">
+            <button id="load-example" class="button">Load example</button
+            ><button id="import-report" class="button primary" type="button">
+              Import public report <span aria-hidden="true">↗</span></button
+            ><input
+              id="import"
+              type="file"
+              accept=".json,application/json"
+              hidden
+            />
+          </div>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="source-banner" id="source" role="status">
+          Loading the illustrative scripted slice…
+        </div>
+        <section class="run-heading" aria-label="Run identity">
+          <div>
+            <span class="eyebrow">RUN</span>
+            <h2 id="run-name">—</h2>
+            <p id="run-meta" class="muted"></p>
+          </div>
+          <span id="completeness" class="badge amber">—</span>
+        </section>
+        <section
+          class="metrics"
+          aria-label="Run metrics"
+          id="metrics"
+        ></section>
+        <section class="summary-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Outcome distribution</h2>
+              <span class="muted">Entire frozen plan</span>
+            </div>
+            <div id="distribution"></div>
+          </div>
+          <div class="panel attention">
+            <p class="eyebrow">REVIEW NOTES</p>
+            <h2 id="review-heading">Check the full picture.</h2>
+            <div id="review-notes"></div>
+            <a href="#jobs" class="text-link"
+              >Inspect the job ledger <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </section>
+        <section class="panel ledger" id="jobs">
+          <div class="panel-heading">
+            <div>
+              <h2>Job ledger <span id="job-count" class="count"></span></h2>
+              <p class="muted">
+                One row per planned trial result. Select a job to inspect its
+                attempts.
+              </p>
+            </div>
+            <button class="button" id="export">
+              Export snapshot <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+          <div class="filters">
+            <label class="search"
+              >Search jobs<input
+                id="search"
+                type="search"
+                placeholder="Case, job ID, or reason…" /></label
+            ><label
+              >Outcome / state<select id="status">
+                <option value="ALL">All outcomes and states</option>
+              </select></label
+            ><span id="visible-count" class="muted" role="status"></span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Case / job</th>
+                  <th scope="col">State</th>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">Attempts</th>
+                  <th scope="col">Public reason</th>
+                </tr>
+              </thead>
+              <tbody id="job-rows"></tbody>
+            </table>
+          </div>
+          <p id="no-results" class="empty" hidden>
+            No jobs match these filters. Try another search or select all
+            outcomes.
+          </p>
+          <div id="missing-trials" class="missing" hidden></div>
+        </section>
+        <section class="panel accounting" id="accounting">
+          <div>
+            <p class="eyebrow">COST & RECOVERY</p>
+            <h2>Keep failures in the record.</h2>
+          </div>
+          <dl id="accounting-values"></dl>
+        </section>
+        <footer>
+          Talvyr · Trusted grading. Inspectable evidence.<span
+            >Snapshot review does not verify a verdict or qualify a
+            release.</span
+          >
+        </footer>
+      </div>
+    </main>
+    <dialog id="inspector" aria-labelledby="detail-title">
+      <div class="detail-top">
+        <p class="eyebrow">JOB INSPECTOR</p>
+        <button
+          id="close-detail"
+          class="button"
+          aria-label="Close job inspector"
+        >
+          Close ×
+        </button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+  </body>
+</html>
