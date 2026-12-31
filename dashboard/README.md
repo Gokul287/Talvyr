@@ -51,7 +51,20 @@ Imports are limited to 5 MiB. Text is rendered using DOM text nodes, not HTML. N
 
 Valid-grade success is accepted/scorable, where scorable means `ACCEPTED`, `FAILED_TESTS`, `POLICY_REJECTED`, `RESOURCE_EXHAUSTED` or `TIMED_OUT` with at least one recorded execution attempt. A completed outcome without attempts remains visible as reported, but is excluded from valid grades and accepted totals and leaves the run incomplete. End-to-end completion is accepted/all frozen planned trials. A report with missing, nonterminal, blocked, cancelled or unscorable trials is incomplete for capability claims. An empty plan is incomplete and both rates display a dash. Table filters never change headline metrics or the exported plan.
 
-Missing job records or unknown cost/call values make the corresponding run total **Not recorded**; they do not become zero. Recorded per-job amounts remain visible in the inspector. **No job recorded** describes a missing trial record without guessing whether execution started. **Not started yet** is reserved for a recorded `QUEUED` job with no attempts. These describe record/execution status; a job's outcome and its accounting are separate facts. A fully represented plan with recorded zero usage still displays zero, including a queued job with no attempts.
+## Why the dashboard distinguishes missing records from zero usage
+
+An unknown value applies only to the field in question. A job can have a recorded verdict of `ACCEPTED` even if its cost is unavailable.
+
+| What the snapshot shows | Dashboard label | Why |
+| --- | --- | --- |
+| A planned trial has no job record | **No job recorded** | The snapshot cannot establish whether execution started. |
+| A job is `QUEUED` with zero attempts | **Not started yet** | A job can return to the queue after a crash, so the dashboard also checks attempt history. |
+| A planned job is missing or a usage field is unavailable | **Not recorded** | A missing job leaves all three usage totals uncertain. A missing field affects only its own total. |
+| Every planned job records zero for a given field | **$0.00** or **0** | The records support a zero total for that field. |
+
+For example, if five of six planned jobs each report zero provider calls, the inspector still shows zero for each of those five jobs. The sixth job could have made a call, so the run total reads **Not recorded**.
+
+See [Guna’s review on PR #1](https://github.com/Gokul287/Talvyr/pull/1#issuecomment-8256940944) and the [accounting fix](https://github.com/Gokul287/Talvyr/commit/212702450080cafa3b47e98ed0c8c1fa63a7439c).
 
 ## Verify
 
